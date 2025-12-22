@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  serverExternalPackages: ['dd-trace', 'mongoose', '@google-cloud/vertexai'],
 };
 
 export default nextConfig;

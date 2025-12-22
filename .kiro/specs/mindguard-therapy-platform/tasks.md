@@ -1,0 +1,235 @@
+# Implementation Plan
+
+- [ ] 1. Set up project structure and core dependencies
+  - [ ] 1.1 Install required dependencies (Datadog SDK, Vertex AI SDK, fast-check)
+    - Add `@google-cloud/vertexai` for Gemini integration
+    - Add `dd-trace` and `datadog-metrics` for Datadog APM and metrics
+    - Add `fast-check` for property-based testing
+    - Add `uuid` for session ID generation
+    - _Requirements: 1.1, 6.1_
+  - [ ] 1.2 Create directory structure for services, API routes, and tests
+    - Create `lib/services/` for core business logic
+    - Create `lib/types/` for TypeScript interfaces
+    - Create `tests/properties/` and `tests/unit/` for tests
+    - _Requirements: All_
+  - [ ] 1.3 Define TypeScript interfaces and types
+    - Create interfaces for Message, Session, ChatResponse, SafetyResult, SentimentResult, Incident
+    - Create types for Priority, LogLevel, ServiceStatus
+    - _Requirements: All_
+
+- [ ] 2. Implement Telemetry Service
+  - [ ] 2.1 Create telemetry service with Datadog integration
+    - Implement metric emission (gauge, counter, histogram)
+    - Implement structured logging with anonymization
+    - Implement incident and case creation stubs
+    - _Requirements: 6.1, 6.2, 6.5_
+  - [ ]* 2.2 Write property test for user ID anonymization
+    - **Property 18: Logs contain anonymized user IDs**
+    - **Validates: Requirements 6.5**
+  - [ ]* 2.3 Write unit tests for telemetry service
+    - Test metric emission calls
+    - Test log formatting
+    - _Requirements: 6.1, 6.2_
+
+- [ ] 3. Implement Crisis Detector
+  - [ ] 3.1 Create crisis detector service with keyword matching
+    - Implement keyword-based crisis detection
+    - Return confidence scores and matched keywords
+    - Support configurable keyword list
+    - _Requirements: 2.2, 2.3, 2.4_
+  - [ ]* 3.2 Write property test for crisis detection triggering UI state
+    - **Property 2: Crisis detection triggers UI state change**
+    - **Validates: Requirements 2.2**
+  - [ ]* 3.3 Write property test for crisis incident creation
+    - **Property 4: Crisis detection creates incident**
+    - **Validates: Requirements 2.4**
+  - [ ]* 3.4 Write unit tests for crisis detector
+    - Test various crisis keywords
+    - Test edge cases (partial matches, case sensitivity)
+    - _Requirements: 2.2, 2.3, 2.4_
+
+- [ ] 4. Implement Safety Service
+  - [ ] 4.1 Create safety service with rule-based evaluation
+    - Implement safety rules for harmful content detection
+    - Return violations with severity levels
+    - Provide fallback messages for violations
+    - _Requirements: 3.1, 3.2, 3.3, 3.4_
+  - [ ]* 4.2 Write property test for safety evaluation coverage
+    - **Property 5: All AI responses pass through safety evaluation**
+    - **Validates: Requirements 3.1**
+  - [ ]* 4.3 Write property test for unsafe content blocking
+    - **Property 7: Unsafe content never reaches users**
+    - **Validates: Requirements 3.3, 8.3**
+  - [ ]* 4.4 Write property test for safety violation logging
+    - **Property 6: Safety violations are logged and metriced**
+    - **Validates: Requirements 3.2**
+  - [ ]* 4.5 Write property test for safety incident creation
+    - **Property 8: Safety violations create incidents**
+    - **Validates: Requirements 3.4**
+  - [ ]* 4.6 Write unit tests for safety service
+    - Test individual safety rules
+    - Test fallback message generation
+    - _Requirements: 3.1, 3.2, 3.3, 3.4_
+
+- [ ] 5. Implement Sentiment Service
+  - [ ] 5.1 Create sentiment service with analysis logic
+    - Implement sentiment scoring (-1 to 1 range)
+    - Track sentiment trends per session
+    - Detect degradation (3+ consecutive negative scores)
+    - _Requirements: 4.1, 4.2, 4.3, 4.4_
+  - [ ]* 5.2 Write property test for sentiment score bounds
+    - **Property 9: Sentiment scores are bounded**
+    - **Validates: Requirements 4.1**
+  - [ ]* 5.3 Write property test for sentiment degradation detection
+    - **Property 10: Sentiment degradation triggers case creation**
+    - **Validates: Requirements 4.2**
+  - [ ]* 5.4 Write property test for degradation handoff suggestion
+    - **Property 11: Sentiment degradation suggests handoff**
+    - **Validates: Requirements 4.3**
+  - [ ]* 5.5 Write property test for sentiment metric emission
+    - **Property 12: Sentiment metrics are emitted**
+    - **Validates: Requirements 4.4**
+  - [ ]* 5.6 Write unit tests for sentiment service
+    - Test sentiment calculation
+    - Test trend tracking
+    - _Requirements: 4.1, 4.2, 4.3, 4.4_
+
+- [ ] 6. Checkpoint - Ensure all tests pass
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [ ] 7. Implement Session Management
+  - [ ] 7.1 Create session store with in-memory storage
+    - Implement session CRUD operations
+    - Track active session count
+    - Store message history per session
+    - _Requirements: 1.2, 1.3_
+  - [ ]* 7.2 Write property test for context accumulation
+    - **Property 1: Conversation context accumulation**
+    - **Validates: Requirements 1.2**
+  - [ ]* 7.3 Write unit tests for session management
+    - Test session creation and retrieval
+    - Test message history accumulation
+    - _Requirements: 1.2, 1.3_
+
+- [ ] 8. Implement Chat Service
+  - [ ] 8.1 Create chat service orchestrating all components
+    - Integrate with Vertex AI for response generation
+    - Coordinate crisis detection, safety checks, and sentiment analysis
+    - Manage conversation context
+    - _Requirements: 1.1, 1.2, 1.4_
+  - [ ]* 8.2 Write property test for crisis resources in response
+    - **Property 3: Crisis detection includes resources in response**
+    - **Validates: Requirements 2.3**
+  - [ ]* 8.3 Write property test for token usage emission
+    - **Property 17: Token usage is captured and emitted**
+    - **Validates: Requirements 6.2**
+  - [ ]* 8.4 Write unit tests for chat service
+    - Test message flow orchestration
+    - Test error handling
+    - _Requirements: 1.1, 1.2_
+
+- [ ] 9. Implement Incident Management
+  - [ ] 9.1 Create incident service for tracking and retrieval
+    - Implement incident creation with priority levels
+    - Implement incident sorting by priority
+    - Calculate MTTR for resolved incidents
+    - _Requirements: 5.1, 5.2, 5.3, 5.4_
+  - [ ]* 9.2 Write property test for incident priority sorting
+    - **Property 13: Incidents are sorted by priority**
+    - **Validates: Requirements 5.1**
+  - [ ]* 9.3 Write property test for incident context completeness
+    - **Property 14: Incidents contain required context**
+    - **Validates: Requirements 5.2**
+  - [ ]* 9.4 Write property test for MTTR calculation
+    - **Property 16: MTTR is correctly calculated**
+    - **Validates: Requirements 5.4**
+  - [ ]* 9.5 Write unit tests for incident service
+    - Test incident creation
+    - Test priority sorting
+    - _Requirements: 5.1, 5.2, 5.4_
+
+- [ ] 10. Checkpoint - Ensure all tests pass
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [ ] 11. Implement API Routes
+  - [ ] 11.1 Create /api/chat endpoint
+    - Handle message submission
+    - Return chat response with crisis/safety flags
+    - Emit APM traces
+    - _Requirements: 1.1, 6.1_
+  - [ ] 11.2 Create /api/health endpoint
+    - Return system health status
+    - Check Vertex AI and Datadog connectivity
+    - _Requirements: 7.1_
+  - [ ] 11.3 Create /api/session endpoint
+    - Handle session creation and retrieval
+    - Return session metrics
+    - _Requirements: 1.3, 7.3_
+  - [ ] 11.4 Create /api/incidents endpoint
+    - Return incidents sorted by priority
+    - Support filtering by status
+    - _Requirements: 5.1, 5.2_
+  - [ ]* 11.5 Write property test for error message formatting
+    - **Property 19: Error states produce user-friendly messages**
+    - **Validates: Requirements 7.2**
+  - [ ]* 11.6 Write unit tests for API routes
+    - Test request/response handling
+    - Test error responses
+    - _Requirements: 1.1, 5.1, 7.1_
+
+- [ ] 12. Implement Chat UI Component
+  - [ ] 12.1 Create chat interface with message display
+    - Display conversation history
+    - Handle message input and submission
+    - Show AI responses with loading states
+    - _Requirements: 1.1, 1.3_
+  - [ ] 12.2 Add crisis hotline button with dynamic highlighting
+    - Display 988 hotline button always visible
+    - Highlight in red when crisis detected
+    - _Requirements: 2.1, 2.2_
+  - [ ] 12.3 Add status indicator component
+    - Show green/yellow/red health status
+    - Update based on /api/health response
+    - _Requirements: 7.1, 7.2_
+  - [ ] 12.4 Add consent disclaimer modal
+    - Display before first message
+    - Require acceptance to proceed
+    - _Requirements: 1.3_
+
+- [ ] 13. Implement Dashboard UI
+  - [ ] 13.1 Create therapist dashboard layout
+    - Display incident list with priority badges
+    - Show session health metrics
+    - _Requirements: 5.1, 5.3_
+  - [ ] 13.2 Add incident detail view
+    - Display full conversation context
+    - Show telemetry data
+    - _Requirements: 5.2_
+  - [ ]* 13.3 Write property test for dashboard metrics aggregation
+    - **Property 15: Dashboard metrics are correctly aggregated**
+    - **Validates: Requirements 5.3**
+  - [ ] 13.4 Add MTTR display
+    - Calculate and display mean time to resolution
+    - _Requirements: 5.4_
+
+- [ ] 14. Checkpoint - Ensure all tests pass
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [ ] 15. Integration and Polish
+  - [ ] 15.1 Wire up all components end-to-end
+    - Connect UI to API routes
+    - Verify telemetry flows to Datadog
+    - Test crisis detection flow
+    - _Requirements: All_
+  - [ ] 15.2 Add session summary email option
+    - Display option when session ends
+    - Capture email for summary delivery
+    - _Requirements: 7.3_
+  - [ ]* 15.3 Write integration tests for critical flows
+    - Test chat flow with crisis detection
+    - Test safety violation handling
+    - Test dashboard data display
+    - _Requirements: 2.4, 3.3, 5.1_
+
+- [ ] 16. Final Checkpoint - Ensure all tests pass
+  - Ensure all tests pass, ask the user if questions arise.
