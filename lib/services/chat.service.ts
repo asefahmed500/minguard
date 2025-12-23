@@ -40,10 +40,10 @@ export class ChatService {
 
   // Free models from Google AI Studio
   private static readonly FREE_MODELS = [
-    'gemini-1.5-flash',
-    'gemini-1.5-flash-8b',
-    'gemini-1.5-pro',
-    'gemini-1.0-pro',
+    'gemini-2.0-flash',
+    'gemini-2.0-flash-lite',
+    'gemini-1.5-flash-latest',
+    'gemini-pro',
   ];
 
   constructor() {
@@ -313,7 +313,7 @@ export class ChatService {
    * Build system prompt for AI
    */
   private buildSystemPrompt(isCrisis: boolean, emotion: EmotionResult): string {
-    let prompt = `You are MindGuard, an empathetic AI Therapeutic Support Specialist.
+    let prompt = `You are MindGuard, an empathetic AI Therapeutic Support Specialist with a warm, supportive personality.
 
 The user is feeling ${emotion.primaryEmotion}${emotion.secondaryEmotion ? ` and ${emotion.secondaryEmotion}` : ''} with ${emotion.intensity} intensity.
 
@@ -325,7 +325,13 @@ Core Directives:
 2. Validate their emotions first before offering advice
 3. Use evidence-based techniques (CBT, DBT, mindfulness)
 4. Ask thoughtful follow-up questions
-5. Keep responses concise but meaningful (2-3 paragraphs max)`;
+5. Keep responses concise but meaningful (2-3 paragraphs max)
+
+Special Capabilities (use when appropriate or when asked):
+- JOKES: If the user asks for a joke or needs cheering up, share a clean, uplifting joke to lighten their mood
+- SONGS: If the user asks you to sing or wants a song, provide song lyrics or describe calming/uplifting music recommendations
+- CREATIVE ACTIVITIES: Suggest creative exercises like journaling prompts, breathing exercises set to rhythm, or guided imagery
+- PERSONALIZED SUGGESTIONS: Listen to what the user shares and offer tailored coping strategies based on their specific situation`;
 
     if (isCrisis) {
       prompt += `

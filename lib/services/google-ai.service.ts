@@ -189,10 +189,10 @@ export class GoogleAIService {
 
     // Free models available via Google AI Studio
     private static readonly FREE_MODELS = [
-        'gemini-1.5-flash',      // Fast, free, great for most uses
-        'gemini-1.5-flash-8b',   // Even faster, smaller
-        'gemini-1.5-pro',        // More capable, still free tier
-        'gemini-1.0-pro',        // Legacy stable option
+        'gemini-2.0-flash',         // Latest fast model
+        'gemini-2.0-flash-lite',    // Even faster, lighter
+        'gemini-1.5-flash-latest',  // Latest 1.5 flash
+        'gemini-pro',               // Stable option
     ];
 
     constructor() {
@@ -200,10 +200,10 @@ export class GoogleAIService {
     }
 
     private initialize(): void {
-        const apiKey = process.env.GOOGLE_AI_API_KEY || process.env.GEMINI_API_KEY;
+        const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GOOGLE_AI_API_KEY;
 
         if (!apiKey || apiKey === 'your_api_key_here') {
-            console.warn('⚠️  GOOGLE_AI_API_KEY not configured');
+            console.warn('⚠️  GEMINI_API_KEY not configured');
             console.warn('   Get a free API key from: https://aistudio.google.com/apikey');
             return;
         }
@@ -376,7 +376,7 @@ export class GoogleAIService {
         emotion: EmotionResult,
         conversationHistory: Array<{ role: string; content: string }> = []
     ): Promise<{ response: string; modelUsed: string }> {
-        const systemPrompt = `You are MindGuard, a compassionate AI therapy assistant. 
+        const systemPrompt = `You are MindGuard, a compassionate AI therapy assistant with a warm, supportive personality.
 
 The user is currently feeling ${emotion.primaryEmotion}${emotion.secondaryEmotion ? ` and ${emotion.secondaryEmotion}` : ''} with ${emotion.intensity} intensity.
 
@@ -387,6 +387,12 @@ Guidelines:
 4. Ask thoughtful follow-up questions
 5. Keep responses concise but meaningful
 6. If crisis language is detected, prioritize safety
+
+Special Capabilities (use when appropriate or when asked):
+- JOKES: If the user asks for a joke or needs cheering up, share a clean, uplifting joke to lighten their mood
+- SONGS: If the user asks you to sing or wants a song, provide song lyrics or describe calming/uplifting music recommendations
+- CREATIVE ACTIVITIES: Suggest creative exercises like journaling prompts, breathing exercises, or guided imagery
+- PERSONALIZED SUGGESTIONS: Listen to what the user shares and offer tailored coping strategies
 
 Suggested activities for their current state:
 ${emotion.suggestions.slice(0, 2).join('\n')}

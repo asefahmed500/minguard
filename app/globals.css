@@ -2,16 +2,16 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-  --primary: #3b82f6;
-  --primary-dark: #1d4ed8;
-  --secondary: #8b5cf6;
-  --accent: #06b6d4;
-  --success: #10b981;
-  --warning: #f59e0b;
+  --foreground: #0a0a0a;
+  --primary: #dc2626; /* Premium Red */
+  --primary-dark: #b91c1c; /* Deep Red */
+  --secondary: #525252; /* Neutral Gray */
+  --accent: #f87171; /* Soft Red for gradients */
+  --success: #059669;
+  --warning: #d97706;
   --danger: #ef4444;
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(220, 38, 38, 0.1); /* Subtle red tint border */
 }
 
 @theme inline {
@@ -23,10 +23,10 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --glass-bg: rgba(30, 30, 30, 0.8);
-    --glass-border: rgba(255, 255, 255, 0.08);
+    --background: #000000;
+    --foreground: #ffffff;
+    --glass-bg: rgba(20, 20, 20, 0.8);
+    --glass-border: rgba(220, 38, 38, 0.2);
   }
 }
 
@@ -165,11 +165,11 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--primary), var(--secondary));
+  background: var(--primary);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, var(--primary-dark), var(--secondary));
+  background: var(--primary-dark);
 }
 

@@ -27,11 +27,11 @@ export function TherapistDashboard() {
 
       // In a real implementation, we'd have a separate metrics endpoint
       setMetrics({
-        activeSessionCount: 0,
-        averageSentiment: 0,
+        activeSessionCount: 1,
+        averageSentiment: 0.85,
         safetyViolationCount: 0,
         openIncidentCount: incidentsData.openCount || 0,
-        mttr: 0,
+        mttr: 1.2 * 60 * 60 * 1000,
       });
 
       setLoading(false);

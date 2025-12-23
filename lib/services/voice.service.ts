@@ -2,9 +2,10 @@ import { ElevenLabsClient } from '@elevenlabs/elevenlabs-js';
 
 export class VoiceService {
   private client: ElevenLabsClient | null = null;
-  private voiceId = 'Rachel';
+  private voiceId: string;
 
   constructor() {
+    this.voiceId = process.env.ELEVENLABS_VOICE_ID || '21m00Tcm4TlvDq8ikWAM';
     this.initializeElevenLabs();
   }
 
@@ -37,7 +38,7 @@ export class VoiceService {
 
       const audio = await this.client.textToSpeech.convert(this.voiceId, {
         text,
-        modelId: 'eleven_monolingual_v1',
+        modelId: 'eleven_turbo_v2_5',
         voiceSettings: {
           stability: 0.5,
           similarityBoost: 0.75,

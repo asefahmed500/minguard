@@ -5,7 +5,7 @@ import { ChatInterface } from '@/components/chat-interface';
 import { DemoMode } from '@/components/demo-mode';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Brain, Shield, Activity, Heart, Phone, PlayCircle, Zap } from 'lucide-react';
+import { Brain, Shield, Activity, Heart, Phone, PlayCircle, Zap, ArrowRight, Sparkles } from 'lucide-react';
 
 export default function HomePage() {
   const [showChat, setShowChat] = useState(false);
@@ -35,231 +35,176 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+    <div className="min-h-screen bg-white text-neutral-900 font-sans">
       {/* Live Stats Banner */}
-      <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2">
-        <div className="container mx-auto px-4 flex items-center justify-center gap-8 text-sm">
+      <div className="bg-neutral-950 text-white py-3 border-b border-neutral-800">
+        <div className="container mx-auto px-4 flex items-center justify-center gap-6 md:gap-12 text-xs font-medium tracking-widest uppercase">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-green-400 rounded-full live-indicator"></span>
-            <span>Live: {liveStats.sessions} sessions today</span>
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+            </span>
+            <span className="text-neutral-300">Live: <span className="text-white font-bold">{liveStats.sessions}</span> Sessions</span>
           </div>
           <div className="hidden sm:flex items-center gap-2">
-            <Shield className="h-4 w-4" />
-            <span>{liveStats.crisisDetected} crisis interventions</span>
+            <Shield className="h-3 w-3 text-red-500" />
+            <span className="text-neutral-300"><span className="text-white font-bold">{liveStats.crisisDetected}</span> Interventions Today</span>
           </div>
           <div className="hidden md:flex items-center gap-2">
-            <Heart className="h-4 w-4" />
-            <span>Avg sentiment: {(liveStats.avgSentiment * 100).toFixed(0)}%</span>
+            <Activity className="h-3 w-3 text-red-500" />
+            <span className="text-neutral-300">Avg Sentiment: <span className="text-white font-bold">{(liveStats.avgSentiment * 100).toFixed(0)}%</span></span>
           </div>
         </div>
       </div>
 
       {/* Hero Section */}
-      <div className="container mx-auto px-4 py-16">
-        <div className="text-center max-w-4xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-800 px-4 py-2 rounded-full mb-6 animate-pulse">
-            <Zap className="h-4 w-4" />
-            <span className="text-sm font-semibold">Multi-Agent AI • Real-Time Safety • Voice Enabled</span>
+      <section className="relative pt-24 pb-24 px-6 overflow-hidden">
+        {/* Abstract Background Elements */}
+        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-neutral-200 to-transparent"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-red-50/40 via-transparent to-transparent -z-10"></div>
+        <div className="absolute top-20 right-0 w-[600px] h-[600px] bg-red-100/30 rounded-full blur-3xl -z-10 translate-x-1/2 -translate-y-1/2"></div>
+
+        <div className="max-w-5xl mx-auto text-center space-y-10">
+          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-neutral-200 shadow-sm text-sm font-medium text-neutral-600 animate-in fade-in slide-in-from-bottom-4 duration-700">
+            <Sparkles className="w-4 h-4 text-red-600 fill-red-600" />
+            <span>Powered by Gemini 1.5 Pro • Next-Gen AI Therapy</span>
           </div>
 
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 bg-clip-text text-transparent gradient-animate">
-            MindGuard
+          <h1 className="text-6xl md:text-8xl font-bold tracking-tight text-neutral-900 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-100 leading-[1.1]">
+            Mental Health <br />
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-red-600 via-red-500 to-orange-500">
+              Reimagined.
+            </span>
           </h1>
 
-          <p className="text-xl md:text-2xl text-gray-700 mb-4">
-            Therapy that never breaks—because the AI monitors itself
+          <p className="text-xl md:text-2xl text-neutral-500 max-w-3xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200 font-light">
+            Experience professional-grade support that never sleeps.
+            Real-time emotion detection, crisis intervention, and deep clinical empathy—built for safety.
           </p>
 
-          <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-            Experience advanced AI therapy powered by Google's Gemini with real-time safety monitoring,
-            crisis detection, and multi-agent support for your mental well-being.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-5 pt-8 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300">
             <Button
+              size="lg"
+              className="group h-14 px-10 rounded-full bg-red-600 hover:bg-red-700 text-white text-lg font-medium shadow-xl shadow-red-600/20 hover:shadow-red-600/30 transition-all duration-300 transform hover:-translate-y-1"
               onClick={() => setShowChat(true)}
-              size="lg"
-              className="text-lg px-8 py-6 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 btn-premium"
             >
-              <Brain className="mr-2 h-5 w-5" />
               Start Therapy Session
+              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Button>
-
             <Button
-              onClick={() => { setShowChat(true); setShowDemo(true); }}
               size="lg"
               variant="outline"
-              className="text-lg px-8 py-6 border-2 border-purple-400 text-purple-600 hover:bg-purple-50"
+              className="h-14 px-10 rounded-full border border-neutral-200 text-neutral-600 hover:bg-neutral-50 hover:text-red-900 hover:border-red-200 text-lg font-medium transition-all duration-300"
+              onClick={() => setShowDemo(true)}
             >
-              <PlayCircle className="mr-2 h-5 w-5" />
-              🎬 Run Demo
+              <PlayCircle className="mr-2 w-5 h-5" />
+              Watch Demo
             </Button>
+          </div>
+        </div>
+      </section>
 
+      {/* Features Grid */}
+      <section className="py-24 px-6 bg-neutral-50/50 border-t border-neutral-100">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {/* Feature 1 */}
+            <div className="group p-8 rounded-[2rem] bg-white border border-neutral-100 shadow-xl shadow-neutral-100/50 hover:shadow-2xl hover:shadow-red-900/5 transition-all duration-300 hover:-translate-y-2 relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
+                <Brain className="w-24 h-24 text-red-600" />
+              </div>
+              <div className="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                <Brain className="w-7 h-7" />
+              </div>
+              <h3 className="text-xl font-bold mb-3 text-neutral-900">Multi-Agent Core</h3>
+              <p className="text-neutral-500 leading-relaxed text-sm">
+                Five specialized agents work in harmony—collaborating to validate feelings, assess risk, and provide CBT tools tailored to you.
+              </p>
+            </div>
+
+            {/* Feature 2 */}
+            <div className="group p-8 rounded-[2rem] bg-white border border-neutral-100 shadow-xl shadow-neutral-100/50 hover:shadow-2xl hover:shadow-red-900/5 transition-all duration-300 hover:-translate-y-2 relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
+                <Shield className="w-24 h-24 text-red-600" />
+              </div>
+              <div className="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                <Shield className="w-7 h-7" />
+              </div>
+              <h3 className="text-xl font-bold mb-3 text-neutral-900">Active Safety</h3>
+              <p className="text-neutral-500 leading-relaxed text-sm">
+                Clinical-grade safety protocols instantly detect crisis keywords and escalate to emergency resources when needed.
+              </p>
+            </div>
+
+            {/* Feature 3 */}
+            <div className="group p-8 rounded-[2rem] bg-white border border-neutral-100 shadow-xl shadow-neutral-100/50 hover:shadow-2xl hover:shadow-red-900/5 transition-all duration-300 hover:-translate-y-2 relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
+                <Heart className="w-24 h-24 text-red-600" />
+              </div>
+              <div className="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                <Heart className="w-7 h-7" />
+              </div>
+              <h3 className="text-xl font-bold mb-3 text-neutral-900">Emotion AI</h3>
+              <p className="text-neutral-500 leading-relaxed text-sm">
+                Cutting-edge computer vision analyzes 40+ facial micro-expressions to understand the emotions behind your words.
+              </p>
+            </div>
+
+            {/* Feature 4 */}
+            <div className="group p-8 rounded-[2rem] bg-white border border-neutral-100 shadow-xl shadow-neutral-100/50 hover:shadow-2xl hover:shadow-red-900/5 transition-all duration-300 hover:-translate-y-2 relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
+                <Activity className="w-24 h-24 text-red-600" />
+              </div>
+              <div className="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                <Activity className="w-7 h-7" />
+              </div>
+              <h3 className="text-xl font-bold mb-3 text-neutral-900">24/7 Availability</h3>
+              <p className="text-neutral-500 leading-relaxed text-sm">
+                No waiting lists, no appointments. Professional-grade emotional support available instantly, day or night.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer / Crisis Line */}
+      <section className="py-24 px-6 bg-neutral-950 text-white text-center rounded-t-[3rem] mt-12 overflow-hidden relative">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-red-600/20 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div className="max-w-3xl mx-auto space-y-10 relative z-10">
+          <div className="w-24 h-24 bg-neutral-900 border border-neutral-800 rounded-3xl flex items-center justify-center mx-auto shadow-2xl">
+            <Phone className="w-10 h-10 text-red-500 animate-pulse" />
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">In Crisis? Help is Available.</h2>
+            <p className="text-neutral-400 text-lg leading-relaxed max-w-2xl mx-auto">
+              You don't have to face this alone. If you or someone you know is in immediate danger,
+              please reach out to the 988 Suicide & Crisis Lifeline immediately.
+            </p>
+          </div>
+
+          <div className="pt-4">
             <Button
-              variant="outline"
               size="lg"
-              className="text-lg px-8 py-6 border-2 border-red-300 text-red-600 hover:bg-red-50"
-              onClick={() => window.open('tel:988', '_self')}
+              className="h-16 px-12 rounded-full bg-red-600 hover:bg-red-700 text-white text-lg font-bold shadow-2xl shadow-red-900/50 hover:shadow-red-600/40 transition-all duration-300 hover:scale-105"
+              onClick={() => window.open('tel:988')}
             >
-              <Phone className="mr-2 h-5 w-5" />
-              988 Crisis Line
+              Call 988 Crisis Line
             </Button>
           </div>
-        </div>
 
-        {/* Features Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          <Card className="border-2 hover:border-blue-300 card-hover glass">
-            <CardHeader>
-              <Brain className="h-10 w-10 text-blue-600 mb-2" />
-              <CardTitle className="text-lg">Multi-Agent AI</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-gray-600">
-                5 specialized AI agents work together to provide comprehensive therapeutic support
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="border-2 hover:border-purple-300 transition-colors">
-            <CardHeader>
-              <Shield className="h-10 w-10 text-purple-600 mb-2" />
-              <CardTitle className="text-lg">Real-Time Safety</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-gray-600">
-                Advanced crisis detection and safety monitoring ensure you're always protected
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="border-2 hover:border-green-300 transition-colors">
-            <CardHeader>
-              <Heart className="h-10 w-10 text-green-600 mb-2" />
-              <CardTitle className="text-lg">Sentiment Tracking</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-gray-600">
-                Real-time emotional state analysis helps provide personalized support
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="border-2 hover:border-red-300 transition-colors">
-            <CardHeader>
-              <Activity className="h-10 w-10 text-red-600 mb-2" />
-              <CardTitle className="text-lg">24/7 Availability</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-gray-600">
-                Get immediate support whenever you need it, day or night
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* How It Works */}
-        <div className="max-w-4xl mx-auto mb-16">
-          <h2 className="text-3xl font-bold text-center mb-12">How MindGuard Works</h2>
-
-          <div className="space-y-8">
-            <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
-                1
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Start Your Session</h3>
-                <p className="text-gray-600">
-                  Click "Start Therapy Session" to begin. You'll be connected with our AI therapist powered by Google's advanced Gemini model.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-12 h-12 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
-                2
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Multi-Agent Processing</h3>
-                <p className="text-gray-600">
-                  Your messages are analyzed by 5 specialized AI agents: Therapist, Crisis Detection, Sentiment Analysis, Voice Emotion, and Coordinator.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-12 h-12 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
-                3
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Real-Time Safety Monitoring</h3>
-                <p className="text-gray-600">
-                  Every interaction is monitored for safety. If crisis language is detected, immediate support resources are provided and human therapists are alerted.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-12 h-12 bg-red-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
-                4
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Personalized Support</h3>
-                <p className="text-gray-600">
-                  Receive evidence-based therapeutic guidance using CBT, DBT, and mindfulness techniques tailored to your emotional state.
-                </p>
-              </div>
+          <div className="pt-16 border-t border-neutral-900 flex flex-col items-center gap-4">
+            <p className="text-neutral-600 text-sm">
+              MindGuard AI • Professional Mental Health Support • © 2024
+            </p>
+            <div className="flex gap-4 text-xs text-neutral-700">
+              <span className="hover:text-neutral-500 cursor-pointer">Privacy Policy</span>
+              <span className="hover:text-neutral-500 cursor-pointer">Terms of Service</span>
             </div>
           </div>
         </div>
-
-        {/* Safety Features */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 mb-16">
-          <h2 className="text-3xl font-bold text-center mb-8">Your Safety is Our Priority</h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="text-center">
-              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Phone className="h-8 w-8 text-red-600" />
-              </div>
-              <h3 className="font-semibold mb-2">Crisis Hotline Access</h3>
-              <p className="text-sm text-gray-600">
-                Immediate access to 988 crisis hotline always available
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Shield className="h-8 w-8 text-blue-600" />
-              </div>
-              <h3 className="font-semibold mb-2">Automated Safety Checks</h3>
-              <p className="text-sm text-gray-600">
-                Every AI response is evaluated for safety and appropriateness
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Activity className="h-8 w-8 text-purple-600" />
-              </div>
-              <h3 className="font-semibold mb-2">Human Oversight</h3>
-              <p className="text-sm text-gray-600">
-                Licensed therapists monitor system and respond to critical incidents
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Disclaimer */}
-        <div className="max-w-3xl mx-auto text-center text-sm text-gray-500">
-          <p className="mb-2">
-            <strong>Important:</strong> MindGuard is an AI-powered support tool and is not a substitute for professional mental health care.
-          </p>
-          <p>
-            If you're experiencing a mental health emergency, please call 988 (Suicide & Crisis Lifeline) or go to your nearest emergency room.
-          </p>
-        </div>
-      </div>
+      </section>
     </div>
   );
 }

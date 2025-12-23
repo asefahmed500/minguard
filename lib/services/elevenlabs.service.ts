@@ -33,7 +33,7 @@ export class ElevenLabsService {
 
             const response = await this.client.textToSpeech.convert(this.voiceId, {
                 text,
-                modelId: "eleven_multilingual_v2",
+                modelId: "eleven_turbo_v2_5",
                 outputFormat: "mp3_44100_128",
             });
 
